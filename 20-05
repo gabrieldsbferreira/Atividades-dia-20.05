@@ -1,0 +1,22 @@
+1. Problemas identificados  
+ •  Classe única com múltiplas responsabilidades  
+ •  Lógica duplicada nos println  
+ •  when acoplado, difícil de estender
+
+2. Como a refatoração melhorou  
+ •  Separei cada status em classes Handler usando Strategy  
+ •  PedidoProcessor agora só delega, não executa  
+ •  Código modular e legível
+
+3. Padrões de design aplicados  
+ •  Strategy: isola comportamento de cada status  
+ •  Motivo: evita when gigante e facilita adicionar novos status sem modificar código existente
+
+4. Impacto na manutenção e escalabilidade  
+ •  Manutenção: erro em "novo" = mexe só em NovoHandler  
+ •  Escalabilidade: status novo = cria classe nova e registra no map
+
+5. Boas práticas aplicadas  
+ •  SRP: cada classe faz uma coisa só  
+ •  DRY: removi duplicação  
+ •  Nomes claros: executar em vez de processar
